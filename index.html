@@ -1,0 +1,2135 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI AIMFLASH - AIMFLESH REKRUTMENT</title>
+    <style>
+        /* === DESIGN TOKENS (NEO-BRUTALIST DARK GRID) === */
+        :root {
+            --bg-black: #0b0b0d;
+            --bg-card: #141418;
+            --bg-input: #0f0f13;
+            --crimson: #ef4444;
+            --crimson-dark: #991b1b;
+            --white: #ffffff;
+            --muted: #a1a1aa;
+            --green: #22c55e;
+            --border-white: 2px solid #ffffff;
+            --border-crimson: 2px solid #ef4444;
+            --shadow-red: 3px 3px 0px #ef4444;
+            --shadow-white: 2px 2px 0px #ffffff;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-black);
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: var(--white);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            line-height: 1.45;
+        }
+
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(11, 11, 13, 0.88);
+            border-left: 2px solid #27272a;
+            border-right: 2px solid #27272a;
+            position: relative;
+        }
+
+        /* === HEADER === */
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            background-color: var(--bg-card);
+            border-bottom: var(--border-white);
+            flex-shrink: 0;
+            z-index: 20;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .logo-box {
+            width: 36px;
+            height: 36px;
+            background-color: var(--crimson);
+            color: var(--white);
+            border: var(--border-white);
+            box-shadow: 2px 2px 0px var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .header-titles {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .brand-name {
+            font-size: 0.96rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: var(--white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 0.64rem;
+            font-weight: 800;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .dot-online {
+            width: 7px;
+            height: 7px;
+            background-color: var(--green);
+            border: 1px solid #000000;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-brutal {
+            background-color: var(--bg-black);
+            color: var(--white);
+            border: var(--border-white);
+            padding: 6px 8px;
+            font-size: 0.66rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-brutal:active {
+            transform: translate(1px, 1px);
+            box-shadow: none !important;
+        }
+
+        .btn-brutal.crimson {
+            background-color: var(--crimson);
+            color: var(--white);
+            box-shadow: var(--shadow-white);
+        }
+
+        .btn-brutal.white {
+            background-color: var(--white);
+            color: #000000;
+            box-shadow: var(--shadow-red);
+        }
+
+        .report-badge {
+            background-color: var(--white);
+            color: #000000;
+            padding: 0 4px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            border: 1px solid #000000;
+            line-height: 1.3;
+        }
+
+        /* === CHAT AREA === */
+        .chat-area {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            padding: 14px 12px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .msg-row {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .msg-row.user {
+            justify-content: flex-end;
+        }
+
+        .msg-row.bot {
+            justify-content: flex-start;
+        }
+
+        .ai-avatar {
+            width: 30px;
+            height: 30px;
+            background-color: var(--crimson);
+            color: var(--white);
+            border: var(--border-white);
+            box-shadow: 2px 2px 0px var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .bot-wrap {
+            display: flex;
+            flex-direction: column;
+            max-width: calc(100% - 38px);
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .bot-card {
+            background-color: var(--bg-card);
+            border: var(--border-white);
+            box-shadow: var(--shadow-red);
+            padding: 12px 13px;
+            color: var(--white);
+            font-size: 0.84rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bot-pill {
+            display: inline-block;
+            background-color: var(--crimson);
+            color: var(--white);
+            font-size: 0.64rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            padding: 2px 7px;
+            margin-bottom: 8px;
+            border: 1px solid var(--white);
+            text-transform: uppercase;
+        }
+
+        .bot-title {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .bot-text {
+            font-size: 0.82rem;
+            color: #e4e4e7;
+            line-height: 1.5;
+        }
+
+        .bot-text p + p {
+            margin-top: 6px;
+        }
+
+        .msg-meta {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: var(--muted);
+            margin-top: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        .user-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            max-width: 82%;
+        }
+
+        .user-bubble {
+            background-color: var(--white);
+            color: #000000;
+            border: 2px solid #000000;
+            box-shadow: var(--shadow-red);
+            padding: 8px 12px;
+            font-size: 0.84rem;
+            font-weight: 900;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* === MEMBER GRID (2 COLUMNS) === */
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .member-cell {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--bg-black);
+            border: 1.5px solid var(--white);
+            padding: 6px 7px;
+            min-width: 0;
+        }
+
+        .member-num {
+            background-color: var(--crimson);
+            color: var(--white);
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 2px 5px;
+            min-width: 22px;
+            text-align: center;
+            border: 1px solid var(--white);
+            flex-shrink: 0;
+        }
+
+        .member-name {
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: var(--white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* === LISTS & WARNING BOX === */
+        .brutal-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .brutal-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background-color: var(--bg-black);
+            border: 1.5px solid #3f3f46;
+            padding: 7px 9px;
+            font-size: 0.79rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .li-idx {
+            background-color: var(--crimson);
+            color: var(--white);
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 1px 5px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .warning-box {
+            margin-top: 10px;
+            background-color: #2b0912;
+            border: var(--border-crimson);
+            padding: 8px 10px;
+            font-size: 0.74rem;
+            font-weight: 900;
+            color: #fecaca;
+            letter-spacing: 0.02em;
+        }
+
+        .admin-wa-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .admin-wa-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background-color: var(--bg-black);
+            border: 1.5px solid var(--white);
+            padding: 8px 10px;
+        }
+
+        .admin-wa-label {
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: var(--crimson);
+        }
+
+        .admin-wa-num {
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: var(--white);
+        }
+
+        /* === BOTTOM DOCK === */
+        .bottom-dock {
+            background-color: var(--bg-card);
+            border-top: var(--border-white);
+            flex-shrink: 0;
+            z-index: 20;
+        }
+
+        .quick-bar {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px 4px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .quick-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip-btn {
+            background-color: var(--bg-black);
+            color: var(--white);
+            border: var(--border-white);
+            box-shadow: 2px 2px 0px var(--crimson);
+            padding: 6px 10px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .chip-btn.accent {
+            background-color: var(--crimson);
+            box-shadow: 2px 2px 0px var(--white);
+        }
+
+        .chip-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: none;
+        }
+
+        .input-bar {
+            display: flex;
+            gap: 8px;
+            padding: 8px 10px 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1 1 auto;
+            min-width: 0;
+            background-color: var(--bg-input);
+            color: var(--white);
+            border: var(--border-white);
+            padding: 10px 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .chat-input::placeholder {
+            color: #71717a;
+            font-weight: 600;
+        }
+
+        .chat-input:focus {
+            border-color: var(--crimson);
+        }
+
+        .send-btn {
+            background-color: var(--crimson);
+            color: var(--white);
+            border: var(--border-white);
+            box-shadow: 2px 2px 0px var(--white);
+            padding: 10px 16px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .send-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: none;
+        }
+
+        /* === MODALS === */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.82);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-card);
+            border: var(--border-white);
+            box-shadow: var(--shadow-red);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 11px 14px;
+            background-color: var(--bg-black);
+            border-bottom: var(--border-white);
+            flex-shrink: 0;
+        }
+
+        .modal-title {
+            font-size: 0.86rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+
+        .modal-body {
+            padding: 14px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            font-size: 0.82rem;
+        }
+
+        /* === FORMS === */
+        .field-group {
+            margin-bottom: 12px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .field-input, .field-textarea {
+            width: 100%;
+            background-color: var(--bg-black);
+            color: var(--white);
+            border: var(--border-white);
+            padding: 9px 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .field-textarea {
+            min-height: 84px;
+            resize: vertical;
+        }
+
+        .field-input:focus, .field-textarea:focus {
+            border-color: var(--crimson);
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        /* === TABS & SENSITIVITAS === */
+        .tabs-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-black);
+            color: var(--white);
+            border: var(--border-white);
+            padding: 7px 10px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab-btn.active {
+            background-color: var(--crimson);
+            box-shadow: 2px 2px 0px var(--white);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .sensi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .sensi-card-btn {
+            background-color: var(--bg-black);
+            color: var(--white);
+            border: 1.5px solid #52525b;
+            padding: 9px 8px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sensi-card-btn small {
+            font-size: 0.62rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .sensi-card-btn.active {
+            background-color: #2b0912;
+            border-color: var(--crimson);
+            box-shadow: 2px 2px 0px var(--white);
+        }
+
+        .sensi-detail-box {
+            background-color: var(--bg-black);
+            border: var(--border-white);
+            box-shadow: var(--shadow-red);
+            padding: 12px;
+        }
+
+        .sensi-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 0;
+            border-bottom: 1px solid #27272a;
+            font-size: 0.78rem;
+        }
+
+        .sensi-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .sensi-val {
+            font-weight: 900;
+            color: #fca5a5;
+            text-align: right;
+        }
+
+        /* === ADMIN DASHBOARD === */
+        .cloud-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background-color: var(--bg-black);
+            border: var(--border-white);
+            padding: 9px 10px;
+            margin-top: 12px;
+        }
+
+        .status-badge {
+            font-size: 0.66rem;
+            font-weight: 900;
+            padding: 3px 8px;
+            border: 1.5px solid var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-badge.live {
+            background-color: #14532d;
+            color: #bbf7d0;
+            border-color: var(--green);
+        }
+
+        .status-badge.offline {
+            background-color: #450a0a;
+            color: #fecaca;
+            border-color: var(--crimson);
+        }
+
+        .admin-list-item {
+            background-color: var(--bg-black);
+            border: 1.5px solid var(--white);
+            padding: 9px 10px;
+            margin-bottom: 8px;
+        }
+
+        .admin-member-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background-color: var(--bg-black);
+            border: 1.5px solid #52525b;
+            padding: 7px 9px;
+            margin-bottom: 6px;
+        }
+
+        .report-img {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 8px;
+            border: 1.5px solid var(--white);
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 18px;
+            color: var(--muted);
+            border: 1.5px dashed #52525b;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        /* === TOAST === */
+        .toast-msg {
+            display: none;
+            position: fixed;
+            bottom: 118px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--white);
+            color: #000000;
+            border: 2px solid #000000;
+            box-shadow: var(--shadow-red);
+            padding: 8px 14px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            z-index: 200;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast-msg.open {
+            display: block;
+        }
+
+        @media (max-width: 400px) {
+            .header-actions .btn-brutal {
+                padding: 5px 6px;
+                font-size: 0.6rem;
+            }
+            .brand-name {
+                font-size: 0.86rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="brand-left">
+                <div class="logo-box">A</div>
+                <div class="header-titles">
+                    <div class="brand-name">AI AIMFLASH</div>
+                    <div class="brand-sub"><span class="dot-online"></span> ONLINE &bull; PURE SKILL</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btnInfo" class="btn-brutal" type="button">TENTANG AI</button>
+                <button id="btnAdmin" class="btn-brutal crimson" type="button">ADMIN <span id="adminReportBadge" class="report-badge">0</span></button>
+                <button id="btnClear" class="btn-brutal" type="button">CLEAR</button>
+            </div>
+        </header>
+
+        <!-- CHAT AREA -->
+        <main id="chatArea" class="chat-area"></main>
+
+        <!-- BOTTOM DOCK -->
+        <footer class="bottom-dock">
+            <div class="quick-bar">
+                <button class="chip-btn" type="button" data-quick="syarat">SYARAT JOIN</button>
+                <button id="chipMembers" class="chip-btn" type="button" data-quick="members">DAFTAR MEMBER (22)</button>
+                <button class="chip-btn" type="button" data-quick="admin_wa">KONTAK ADMIN (4)</button>
+                <button class="chip-btn" type="button" data-quick="rules">ATURAN GRUP</button>
+                <button class="chip-btn accent" type="button" data-quick="sensi">SENSI</button>
+                <button class="chip-btn" type="button" data-quick="poin">POIN CO/CE</button>
+                <button class="chip-btn" type="button" data-quick="report">LAPOR MEMBER</button>
+                <button class="chip-btn" type="button" data-quick="api">API AI</button>
+            </div>
+            <form id="chatForm" class="input-bar" autocomplete="off">
+                <input id="chatInput" class="chat-input" type="text" placeholder="Tanya AMF, cek member, atau sensi FF...">
+                <button class="send-btn" type="submit">KIRIM</button>
+            </form>
+        </footer>
+    </div>
+
+    <!-- MODAL: SENSITIVITAS FF 2026 -->
+    <div id="sensiModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">PILIH SENSITIVITAS FF 2026</div>
+                <button class="btn-brutal" type="button" data-close="sensiModal">TUTUP</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs-row">
+                    <button class="tab-btn active" type="button" data-sensitab="tabBrand">MEREK HP</button>
+                    <button class="tab-btn" type="button" data-sensitab="tabCreator">KREATOR PEPENG INDO</button>
+                    <button class="tab-btn" type="button" data-sensitab="tabMobilador">MOBILADOR</button>
+                </div>
+
+                <div id="tabBrand" class="tab-panel active">
+                    <div id="brandGrid" class="sensi-grid"></div>
+                    <div id="brandDetail" class="sensi-detail-box"></div>
+                </div>
+
+                <div id="tabCreator" class="tab-panel">
+                    <div id="creatorGrid" class="sensi-grid"></div>
+                    <div id="creatorDetail" class="sensi-detail-box"></div>
+                </div>
+
+                <div id="tabMobilador" class="tab-panel">
+                    <div id="mobiladorDetail" class="sensi-detail-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: TENTANG AI -->
+    <div id="infoModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">TENTANG AI AIMFLASH</div>
+                <button class="btn-brutal" type="button" data-close="infoModal">TUTUP</button>
+            </div>
+            <div class="modal-body">
+                <div class="bot-pill">AI AIMFLASH &bull; 2026</div>
+                <div class="bot-title">Pusat Informasi Resmi GL/CC AIMFLESH (AMF)</div>
+                <p class="bot-text">
+                    <b>AI AIMFLASH</b> adalah asisten resmi rekrutmen GL/CC Free Fire <b>AIMFLESH (AMF)</b>.
+                    Dibuat untuk mengasah skill murni <b>teken / pepeng</b> tanpa mengandalkan file tambahan, config, atau aplikasi ilegal.
+                </p>
+                <div style="margin-top:12px; padding:10px; background:#0b0b0d; border:2px solid #fff;">
+                    <div style="font-size:0.72rem; font-weight:900; color:#ef4444;">KREDIT PENGEMBANG</div>
+                    <div style="font-size:0.9rem; font-weight:900; margin-top:2px;">by Fash90Hz</div>
+                </div>
+                <div style="margin-top:12px; display:flex; align-items:center; justify-content:space-between;">
+                    <span style="font-size:0.72rem; font-weight:900; color:#a1a1aa;">STATUS CLOUD DATABASE</span>
+                    <span id="infoSyncBadge" class="status-badge offline">CLOUD: OFFLINE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: API AI -->
+    <div id="apiModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">KONFIGURASI API AI</div>
+                <button class="btn-brutal" type="button" data-close="apiModal">TUTUP</button>
+            </div>
+            <div class="modal-body">
+                <p class="bot-text" style="margin-bottom:10px;">
+                    Hubungkan endpoint OpenAI-compatible (tersimpan <b>di memori sesi saja</b>, tanpa localStorage). Jika kosong, AI otomatis memakai jawaban bawaan AMF.
+                </p>
+                <div class="field-group">
+                    <label class="field-label" for="apiEndpoint">Endpoint URL</label>
+                    <input id="apiEndpoint" class="field-input" type="url" placeholder="https://api.openai.com/v1/chat/completions">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="apiKey">API Key</label>
+                    <input id="apiKey" class="field-input" type="password" placeholder="sk-...">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="apiModel">Model</label>
+                    <input id="apiModel" class="field-input" type="text" placeholder="gpt-4o-mini" value="gpt-4o-mini">
+                </div>
+                <div id="apiStatus" style="font-size:0.74rem; font-weight:900; color:#fca5a5; margin-bottom:6px;"></div>
+                <div class="btn-row">
+                    <button id="saveApiBtn" class="btn-brutal crimson" type="button">SIMPAN API</button>
+                    <button id="testApiBtn" class="btn-brutal white" type="button">TES KONEKSI</button>
+                    <button id="clearApiBtn" class="btn-brutal" type="button">HAPUS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: LAPOR MEMBER -->
+    <div id="reportModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">LAPOR MEMBER / PELANGGARAN</div>
+                <button class="btn-brutal" type="button" data-close="reportModal">TUTUP</button>
+            </div>
+            <div class="modal-body">
+                <form id="reportForm">
+                    <div class="field-group">
+                        <label class="field-label" for="repName">Nama / Nick Pelanggar</label>
+                        <input id="repName" class="field-input" type="text" required placeholder="Contoh: LERY">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="repReason">Alasan / Kronologi</label>
+                        <textarea id="repReason" class="field-textarea" required placeholder="Jelaskan pelanggaran (cheat, drama, dll)..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="repPhoto">Bukti Screenshot (Opsional)</label>
+                        <input id="repPhoto" class="field-input" type="file" accept="image/*">
+                    </div>
+                    <button id="submitReportBtn" class="btn-brutal crimson" type="submit" style="width:100%; justify-content:center; padding:10px;">KIRIM LAPORAN</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADMIN DASHBOARD -->
+    <div id="adminModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">DASHBOARD ADMIN AMF</div>
+                <button class="btn-brutal" type="button" data-close="adminModal">TUTUP</button>
+            </div>
+            <div class="modal-body">
+                <!-- PIN GATE -->
+                <div id="adminPinGate">
+                    <p class="bot-text" style="margin-bottom:10px;">Masukkan <b>PIN Admin</b> untuk mengelola laporan, anggota, serta syarat &amp; rules GL/CC.</p>
+                    <div class="field-group">
+                        <label class="field-label" for="adminPinInput">PIN ADMIN</label>
+                        <input id="adminPinInput" class="field-input" type="password" placeholder="Masukkan PIN...">
+                    </div>
+                    <button id="adminLoginBtn" class="btn-brutal crimson" type="button" style="width:100%; justify-content:center; padding:10px;">MASUK DASHBOARD</button>
+                </div>
+
+                <!-- ADMIN CONTENT -->
+                <div id="adminContent" style="display:none;">
+                    <div class="tabs-row">
+                        <button class="tab-btn active" type="button" data-admintab="admReports">LAPORAN</button>
+                        <button class="tab-btn" type="button" data-admintab="admMembers">KELOLA ANGGOTA</button>
+                        <button class="tab-btn" type="button" data-admintab="admRules">SYARAT &amp; RULES</button>
+                    </div>
+
+                    <!-- TAB 1: LAPORAN -->
+                    <div id="admReports" class="tab-panel active">
+                        <div id="adminReportsList"></div>
+                    </div>
+
+                    <!-- TAB 2: KELOLA ANGGOTA -->
+                    <div id="admMembers" class="tab-panel">
+                        <div style="display:flex; gap:6px; margin-bottom:10px;">
+                            <input id="newMemberInput" class="field-input" type="text" placeholder="Nama anggota baru...">
+                            <button id="addMemberBtn" class="btn-brutal crimson" type="button">TAMBAH</button>
+                        </div>
+                        <div id="adminMembersList"></div>
+                    </div>
+
+                    <!-- TAB 3: SYARAT & RULES -->
+                    <div id="admRules" class="tab-panel">
+                        <div class="field-group">
+                            <label class="field-label" for="editSyarat">Syarat Join (1 baris per poin)</label>
+                            <textarea id="editSyarat" class="field-textarea"></textarea>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="editRules">Aturan GL/CC (1 baris per poin)</label>
+                            <textarea id="editRules" class="field-textarea"></textarea>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="editWarning">Peringatan Wajib</label>
+                            <input id="editWarning" class="field-input" type="text">
+                        </div>
+                        <button id="saveConfigBtn" class="btn-brutal crimson" type="button" style="width:100%; justify-content:center; padding:10px;">SIMPAN KE CLOUD</button>
+
+                        <div class="cloud-status-bar">
+                            <span id="adminSyncBadge" class="status-badge offline">CLOUD: OFFLINE</span>
+                            <button id="pullNowBtn" class="btn-brutal" type="button">TARIK DATA SEKARANG</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastMsg" class="toast-msg" role="status"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* =========================================================
+             * TEMPEL URL FIREBASE RTDB KAMU DI SINI:
+             * (Disembunyikan sepenuhnya dari tampilan web & admin)
+             * ========================================================= */
+            const DEFAULT_RTDB_URL = "https://ai-aimflash-default-rtdb.asia-southeast1.firebasedatabase.app";
+            const ADMIN_PIN = "AMF90";
+
+            /* === DATA RESMI GL/CC AIMFLESH (AMF) === */
+            const DEFAULT_MEMBERS = [
+                "LERY", "ADIT", "RELL", "DINN",
+                "Luxxy", "ABEYX", "ACEL", "XENA",
+                "RIDZ", "PHONG", "RASH", "DANZ",
+                "COKY", "HADI", "ZHER", "ANUBIZ",
+                "LEXY", "VANX", "ALDI", "SKAY X",
+                "ZEAD", "KAREL"
+            ];
+
+            const DEFAULT_SYARAT = [
+                "LV AKUN MINIMAL 50+",
+                "POINT OPTES CO 7/5,6",
+                "POINT OPTES CE 7/5",
+                "SIAP WAR",
+                "HAVE FUN NO BAPER",
+                "GOOD ATITUDE",
+                "NO CHEAT",
+                "NO SK / DRAMA",
+                "FRIENDLY TO ALL MEMBER"
+            ];
+
+            const DEFAULT_RULES = [
+                "Wajib pure skill pepeng/teken tanpa file tambahan, config, atau cheat.",
+                "Dilarang toxic berlebihan, SARA, atau memicu drama di dalam GL/CC.",
+                "Wajib respect dan ramah terhadap semua member serta admin AMF.",
+                "Siap war/mabar sesuai jadwal dan konfirmasi jika berhalangan.",
+                "Dilarang memasukkan orang baru tanpa konfirmasi admin."
+            ];
+
+            const DEFAULT_WARNING = "DILARANG MASUKIN ORANG BARU TANPA DI KONFIRMASI ADMIN!!";
+
+            const ADMIN_WAS = [
+                { label: "ADMIN 1", num: "0858 0401 2763", wa: "6285804012763" },
+                { label: "ADMIN 2", num: "0877 6516 8871", wa: "6287765168871" },
+                { label: "ADMIN 3", num: "0817 9613 864", wa: "628179613864" },
+                { label: "ADMIN 4", num: "0851 7804 6846", wa: "6285178046846" }
+            ];
+
+            /* === DATA SENSITIVITAS FF 2026 === */
+            const SENSI_BRANDS = {
+                samsung: {
+                    name: "Samsung",
+                    sub: "One UI / Game Booster",
+                    rows: [
+                        ["Lihat Sekeliling", "195"],
+                        ["Red Dot Sight", "184"],
+                        ["2x Scope", "174"],
+                        ["4x Scope", "160"],
+                        ["Sniper Scope", "92"],
+                        ["Lihat Bebas", "120"],
+                        ["Rekomendasi DPI", "580 - 680"],
+                        ["Ukuran Tombol Tembak", "44% - 48%"]
+                    ],
+                    note: "Aktifkan Touch Sensitivity di Pengaturan Tampilan Samsung."
+                },
+                xiaomi: {
+                    name: "Xiaomi / Redmi / POCO",
+                    sub: "MIUI / HyperOS",
+                    rows: [
+                        ["Lihat Sekeliling", "198"],
+                        ["Red Dot Sight", "188"],
+                        ["2x Scope", "178"],
+                        ["4x Scope", "164"],
+                        ["Sniper Scope", "90"],
+                        ["Lihat Bebas", "125"],
+                        ["Rekomendasi DPI", "620 - 720"],
+                        ["Ukuran Tombol Tembak", "42% - 46%"]
+                    ],
+                    note: "Setel Game Turbo -> Touch Response ke level Maksimal."
+                },
+                infinix: {
+                    name: "Infinix / Tecno / Itel",
+                    sub: "XOS / HiOS / Itel OS",
+                    rows: [
+                        ["Lihat Sekeliling", "200"],
+                        ["Red Dot Sight", "190"],
+                        ["2x Scope", "180"],
+                        ["4x Scope", "166"],
+                        ["Sniper Scope", "95"],
+                        ["Lihat Bebas", "130"],
+                        ["Rekomendasi DPI", "600 - 700"],
+                        ["Ukuran Tombol Tembak", "45% - 49%"]
+                    ],
+                    note: "Maksimalkan Lihat Sekeliling ke 200 untuk drag lebih ringan."
+                },
+                realme: {
+                    name: "Realme",
+                    sub: "Realme UI",
+                    rows: [
+                        ["Lihat Sekeliling", "196"],
+                        ["Red Dot Sight", "186"],
+                        ["2x Scope", "175"],
+                        ["4x Scope", "162"],
+                        ["Sniper Scope", "90"],
+                        ["Lihat Bebas", "118"],
+                        ["Rekomendasi DPI", "590 - 690"],
+                        ["Ukuran Tombol Tembak", "43% - 47%"]
+                    ],
+                    note: "Aktifkan Pro Gamer Mode di Game Space saat push & war."
+                },
+                oppo: {
+                    name: "OPPO",
+                    sub: "ColorOS",
+                    rows: [
+                        ["Lihat Sekeliling", "194"],
+                        ["Red Dot Sight", "182"],
+                        ["2x Scope", "172"],
+                        ["4x Scope", "158"],
+                        ["Sniper Scope", "88"],
+                        ["Lihat Bebas", "115"],
+                        ["Rekomendasi DPI", "560 - 660"],
+                        ["Ukuran Tombol Tembak", "45% - 50%"]
+                    ],
+                    note: "Stabil untuk jarak dekat & menengah dengan M1887 / Desert Eagle."
+                },
+                vivo: {
+                    name: "Vivo / iQOO",
+                    sub: "Funtouch OS / OriginOS",
+                    rows: [
+                        ["Lihat Sekeliling", "197"],
+                        ["Red Dot Sight", "185"],
+                        ["2x Scope", "176"],
+                        ["4x Scope", "162"],
+                        ["Sniper Scope", "92"],
+                        ["Lihat Bebas", "122"],
+                        ["Rekomendasi DPI", "600 - 700"],
+                        ["Ukuran Tombol Tembak", "43% - 47%"]
+                    ],
+                    note: "Aktifkan Ultra Game Mode & Mode Monster untuk stabilitas FPS."
+                },
+                asus: {
+                    name: "Asus / ROG Phone",
+                    sub: "ROG UI / Armoury Crate",
+                    rows: [
+                        ["Lihat Sekeliling", "188"],
+                        ["Red Dot Sight", "176"],
+                        ["2x Scope", "166"],
+                        ["4x Scope", "152"],
+                        ["Sniper Scope", "85"],
+                        ["Lihat Bebas", "110"],
+                        ["Rekomendasi DPI", "Default / 520"],
+                        ["Ukuran Tombol Tembak", "40% - 45%"]
+                    ],
+                    note: "Touch sampling tinggi, tidak perlu DPI terlalu ekstrem."
+                },
+                iphone: {
+                    name: "iPhone (iOS)",
+                    sub: "iOS 16 / 17 / 18",
+                    rows: [
+                        ["Lihat Sekeliling", "185"],
+                        ["Red Dot Sight", "174"],
+                        ["2x Scope", "164"],
+                        ["4x Scope", "150"],
+                        ["Sniper Scope", "88"],
+                        ["Lihat Bebas", "112"],
+                        ["AssistiveTouch / Speed", "Speed 120 / Individual"],
+                        ["Ukuran Tombol Tembak", "44% - 48%"]
+                    ],
+                    note: "Gunakan Kontrol Pengalihan: Cepat & Halus, Presisi: 120."
+                }
+            };
+
+            const SENSI_CREATORS = {
+                ruok: {
+                    name: "Ruok Style",
+                    sub: "One-Tap Shotguns",
+                    rows: [
+                        ["Lihat Sekeliling", "198"],
+                        ["Red Dot Sight", "190"],
+                        ["2x Scope", "176"],
+                        ["4x Scope", "164"],
+                        ["Sniper Scope", "92"],
+                        ["Tombol Tembak", "44%"]
+                    ],
+                    note: "Fokus tarik cepat lurus ke atas (straight drag) untuk M1887."
+                },
+                white444: {
+                    name: "White444 Style",
+                    sub: "Ultra Fast Flick",
+                    rows: [
+                        ["Lihat Sekeliling", "200"],
+                        ["Red Dot Sight", "194"],
+                        ["2x Scope", "182"],
+                        ["4x Scope", "170"],
+                        ["Sniper Scope", "95"],
+                        ["Tombol Tembak", "41%"]
+                    ],
+                    note: "DPI tinggi (680-750) untuk flick shot secepat kilat."
+                },
+                frontal: {
+                    name: "Frontal Gaming Style",
+                    sub: "Balanced Pepeng",
+                    rows: [
+                        ["Lihat Sekeliling", "192"],
+                        ["Red Dot Sight", "180"],
+                        ["2x Scope", "170"],
+                        ["4x Scope", "158"],
+                        ["Sniper Scope", "88"],
+                        ["Tombol Tembak", "46%"]
+                    ],
+                    note: "Cocok untuk pemula maupun pro player semua senjata."
+                },
+                letda: {
+                    name: "LetDa Hyper Style",
+                    sub: "Aggressive Rusher",
+                    rows: [
+                        ["Lihat Sekeliling", "196"],
+                        ["Red Dot Sight", "186"],
+                        ["2x Scope", "174"],
+                        ["4x Scope", "162"],
+                        ["Sniper Scope", "90"],
+                        ["Tombol Tembak", "45%"]
+                    ],
+                    note: "Nyaman buat kombinasi MP40, M1887, dan Gloo Wall cepat."
+                },
+                budi01: {
+                    name: "Budi01 Style",
+                    sub: "Sniper & Desert Eagle",
+                    rows: [
+                        ["Lihat Sekeliling", "190"],
+                        ["Red Dot Sight", "178"],
+                        ["2x Scope", "168"],
+                        ["4x Scope", "156"],
+                        ["Sniper Scope", "98"],
+                        ["Tombol Tembak", "48%"]
+                    ],
+                    note: "Sniper Scope tinggi untuk quick scope & switch cepat."
+                },
+                kopral: {
+                    name: "Kopral Jono Style",
+                    sub: "Smooth Control",
+                    rows: [
+                        ["Lihat Sekeliling", "188"],
+                        ["Red Dot Sight", "176"],
+                        ["2x Scope", "166"],
+                        ["4x Scope", "154"],
+                        ["Sniper Scope", "86"],
+                        ["Tombol Tembak", "47%"]
+                    ],
+                    note: "Aim stabil tidak gampang over-drag ke atas kepala."
+                },
+                onetap2026: {
+                    name: "One-Tap Auto Headshot 2026",
+                    sub: "Meta Drag J-Curve",
+                    rows: [
+                        ["Lihat Sekeliling", "200"],
+                        ["Red Dot Sight", "192"],
+                        ["2x Scope", "180"],
+                        ["4x Scope", "168"],
+                        ["Sniper Scope", "94"],
+                        ["Tombol Tembak", "43%"]
+                    ],
+                    note: "Posisikan crosshair setinggi dada musuh sebelum tarik J-Curve."
+                }
+            };
+
+            const SENSI_MOBILADOR = {
+                name: "MOBILADOR (Mouse & Keyboard)",
+                rows: [
+                    ["Mouse DPI", "800 - 1200 DPI"],
+                    ["Sensitivitas X (Kiri/Kanan)", "1.4 - 1.8"],
+                    ["Sensitivitas Y (Atas/Bawah)", "0.65 - 0.90"],
+                    ["General / Lihat Sekeliling", "0 - 25 (BlueStacks/MSI)"],
+                    ["Red Dot Sight", "10 - 30"],
+                    ["Polling Rate Mouse", "500Hz - 1000Hz"],
+                    ["Tips Emulator / OTG", "Matikan Enhance Pointer Precision"]
+                ],
+                note: "Gunakan tombol kunci kursor (F1 / ~) yang nyaman untuk reset aim."
+            };
+
+            /* === IN-MEMORY STATE (TANPA localStorage / sessionStorage) === */
+            let AMF_MEMBERS = DEFAULT_MEMBERS.slice();
+            let AMF_SYARAT = DEFAULT_SYARAT.slice();
+            let AMF_RULES = DEFAULT_RULES.slice();
+            let AMF_WARNING = DEFAULT_WARNING;
+            let REPORTS = [];
+            let API_CONFIG = { endpoint: "", key: "", model: "gpt-4o-mini" };
+            let pollTimer = null;
+            let selectedBrandKey = "samsung";
+            let selectedCreatorKey = "ruok";
+
+            /* === HELPERS === */
+            function escapeHTML(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function getTimeStr() {
+                const now = new Date();
+                return String(now.getHours()).padStart(2, "0") + "." + String(now.getMinutes()).padStart(2, "0");
+            }
+
+            function showToast(msg) {
+                const el = document.getElementById("toastMsg");
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add("open");
+                clearTimeout(el._timer);
+                el._timer = setTimeout(function () {
+                    el.classList.remove("open");
+                }, 2400);
+            }
+
+            function copyText(text) {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    showToast("Disalin ke clipboard!");
+                } catch (e) {
+                    showToast("Gagal menyalin teks");
+                }
+                document.body.removeChild(ta);
+            }
+
+            function openModal(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add("open");
+            }
+
+            function closeModal(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove("open");
+            }
+
+            function scrollChatBottom() {
+                const area = document.getElementById("chatArea");
+                if (area) area.scrollTop = area.scrollHeight;
+            }
+
+            /* === CHAT RENDERERS === */
+            function addBotMessage(innerHtml, metaText) {
+                const area = document.getElementById("chatArea");
+                if (!area) return;
+                const row = document.createElement("div");
+                row.className = "msg-row bot";
+                row.innerHTML =
+                    '<div class="ai-avatar">AI</div>' +
+                    '<div class="bot-wrap">' +
+                        '<div class="bot-card">' + innerHtml + '</div>' +
+                        '<div class="msg-meta">' + escapeHTML(metaText || ("AI AIMFLASH • " + getTimeStr())) + '</div>' +
+                    '</div>';
+                area.appendChild(row);
+                scrollChatBottom();
+            }
+
+            function addUserMessage(text) {
+                const area = document.getElementById("chatArea");
+                if (!area) return;
+                const row = document.createElement("div");
+                row.className = "msg-row user";
+                row.innerHTML =
+                    '<div class="user-wrap">' +
+                        '<div class="user-bubble">' + escapeHTML(text) + '</div>' +
+                        '<div class="msg-meta">' + getTimeStr() + '</div>' +
+                    '</div>';
+                area.appendChild(row);
+                scrollChatBottom();
+            }
+
+            function showWelcomeMessage() {
+                addBotMessage(
+                    '<div class="bot-pill">AI AIMFLASH &bull; 2026</div>' +
+                    '<div class="bot-title">Halo! Ada yang perlu dibantu seputar AMF &amp; Free Fire?</div>' +
+                    '<div class="bot-text">' +
+                        '<p>Selamat datang di <b>AI AIMFLASH</b> &mdash; pusat informasi resmi <b>AIMFLESH (AMF)</b> untuk rekrutmen GL/CC, cek daftar anggota, kontak admin, laporan member, serta settingan <b>Sensi FF 2026, Kreator Pepeng Indo &amp; Mobilador</b>.</p>' +
+                        '<p>Pilih tombol aksi cepat di bawah atau langsung ketik pertanyaanmu (contoh: <i>Daftar Member</i>, <i>Sensi Xiaomi</i>, atau ketik nama member seperti <i>LERY</i>).</p>' +
+                    '</div>',
+                    "AI AIMFLASH • AKTIF"
+                );
+            }
+
+            function buildMembersCard() {
+                const items = AMF_MEMBERS.map(function (name, idx) {
+                    const num = String(idx + 1).padStart(2, "0");
+                    return (
+                        '<div class="member-cell">' +
+                            '<span class="member-num">' + num + '</span>' +
+                            '<span class="member-name">' + escapeHTML(name) + '</span>' +
+                        '</div>'
+                    );
+                }).join("");
+                return (
+                    '<div class="bot-pill">MEMBER AMF (' + AMF_MEMBERS.length + ' ORANG)</div>' +
+                    '<div class="bot-title">DAFTAR ANGGOTA AIMFLESH</div>' +
+                    '<div class="member-grid">' + items + '</div>' +
+                    '<div style="font-size:0.72rem; color:#a1a1aa; margin-top:8px;">Tips: Ketik nama anggota (contoh: <b>LERY</b> atau <b>Luxxy</b>) untuk cek status keanggotaan.</div>'
+                );
+            }
+
+            function buildSyaratCard() {
+                const list = AMF_SYARAT.map(function (item, idx) {
+                    return '<li><span class="li-idx">' + String(idx + 1).padStart(2, "0") + '</span><span>' + escapeHTML(item) + '</span></li>';
+                }).join("");
+                return (
+                    '<div class="bot-pill">SYARAT JOIN GL/CC</div>' +
+                    '<div class="bot-title">SYARAT BERGABUNG AIMFLESH (AMF)</div>' +
+                    '<ul class="brutal-list">' + list + '</ul>' +
+                    '<div class="warning-box">' + escapeHTML(AMF_WARNING) + '</div>'
+                );
+            }
+
+            function buildRulesCard() {
+                const list = AMF_RULES.map(function (item, idx) {
+                    return '<li><span class="li-idx">' + String(idx + 1).padStart(2, "0") + '</span><span>' + escapeHTML(item) + '</span></li>';
+                }).join("");
+                return (
+                    '<div class="bot-pill">ATURAN GL/CC</div>' +
+                    '<div class="bot-title">RULES WAJIB AIMFLESH (AMF)</div>' +
+                    '<ul class="brutal-list">' + list + '</ul>' +
+                    '<div class="warning-box">' + escapeHTML(AMF_WARNING) + '</div>'
+                );
+            }
+
+            function buildPoinCard() {
+                return (
+                    '<div class="bot-pill">POIN OPTES CO / CE</div>' +
+                    '<div class="bot-title">STANDAR POIN OPTES AIMFLESH (AMF)</div>' +
+                    '<ul class="brutal-list">' +
+                        '<li><span class="li-idx">CO</span><span><b>POINT OPTES CO: 7/5,6</b> (Minimal 5–6 poin dari 7 ronde)</span></li>' +
+                        '<li><span class="li-idx">CE</span><span><b>POINT OPTES CE: 7/5</b> (Minimal 5 poin dari 7 ronde)</span></li>' +
+                    '</ul>' +
+                    '<div class="warning-box">Wajib pure skill pepeng/teken tanpa file tambahan atau cheat!</div>'
+                );
+            }
+
+            function buildAdminWaCard() {
+                const items = ADMIN_WAS.map(function (a) {
+                    return (
+                        '<div class="admin-wa-item">' +
+                            '<div>' +
+                                '<div class="admin-wa-label">' + escapeHTML(a.label) + '</div>' +
+                                '<div class="admin-wa-num">' + escapeHTML(a.num) + '</div>' +
+                            '</div>' +
+                            '<button class="btn-brutal white" type="button" data-copy="' + escapeHTML(a.num) + '">SALIN</button>' +
+                        '</div>'
+                    );
+                }).join("");
+                return (
+                    '<div class="bot-pill">KONTAK ADMIN (4)</div>' +
+                    '<div class="bot-title">NOMOR WHATSAPP ADMIN AMF</div>' +
+                    '<div class="admin-wa-list">' + items + '</div>'
+                );
+            }
+
+            /* === UI SYNC === */
+            function updateSyncBadges(isLive) {
+                ["adminSyncBadge", "infoSyncBadge"].forEach(function (id) {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.className = isLive ? "status-badge live" : "status-badge offline";
+                    el.textContent = isLive ? "CLOUD: LIVE" : "CLOUD: OFFLINE";
+                });
+            }
+
+            function syncMemberUI() {
+                const chip = document.getElementById("chipMembers");
+                if (chip) chip.textContent = "DAFTAR MEMBER (" + AMF_MEMBERS.length + ")";
+
+                const list = document.getElementById("adminMembersList");
+                if (!list) return;
+                if (AMF_MEMBERS.length === 0) {
+                    list.innerHTML = '<div class="empty-state">Belum ada anggota.</div>';
+                    return;
+                }
+                list.innerHTML = AMF_MEMBERS.map(function (name, idx) {
+                    return (
+                        '<div class="admin-member-row">' +
+                            '<div style="display:flex; align-items:center; gap:8px;">' +
+                                '<span class="member-num">' + String(idx + 1).padStart(2, "0") + '</span>' +
+                                '<b style="font-size:0.8rem;">' + escapeHTML(name) + '</b>' +
+                            '</div>' +
+                            '<button class="btn-brutal crimson" type="button" data-delmember="' + idx + '">HAPUS</button>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            function syncRulesUI() {
+                const es = document.getElementById("editSyarat");
+                const er = document.getElementById("editRules");
+                const ew = document.getElementById("editWarning");
+                if (es) es.value = AMF_SYARAT.join("\n");
+                if (er) er.value = AMF_RULES.join("\n");
+                if (ew) ew.value = AMF_WARNING;
+            }
+
+            function renderReports() {
+                const badge = document.getElementById("adminReportBadge");
+                if (badge) badge.textContent = String(REPORTS.length);
+
+                const list = document.getElementById("adminReportsList");
+                if (!list) return;
+                if (REPORTS.length === 0) {
+                    list.innerHTML = '<div class="empty-state">Belum ada laporan masuk.</div>';
+                    return;
+                }
+                list.innerHTML = REPORTS.map(function (r) {
+                    const imgHtml = r.photo ? '<img class="report-img" src="' + escapeHTML(r.photo) + '" alt="Bukti">' : "";
+                    return (
+                        '<div class="admin-list-item">' +
+                            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                                '<b style="font-size:0.8rem; color:#fca5a5;">' + escapeHTML(r.name || "Tanpa Nama") + '</b>' +
+                                '<button class="btn-brutal crimson" type="button" data-delreport="' + escapeHTML(r.id) + '">HAPUS</button>' +
+                            '</div>' +
+                            '<div style="font-size:0.78rem; margin-top:5px;">' + escapeHTML(r.reason || "-") + '</div>' +
+                            imgHtml +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            /* === SENSITIVITAS SELECTOR === */
+            function formatSensiPlain(obj) {
+                const lines = [obj.name + " (FF 2026)"];
+                obj.rows.forEach(function (r) {
+                    lines.push("- " + r[0] + ": " + r[1]);
+                });
+                if (obj.note) lines.push("Catatan: " + obj.note);
+                return lines.join("\n");
+            }
+
+            function buildSensiDetailHtml(obj, keyType) {
+                const rowsHtml = obj.rows.map(function (r) {
+                    return '<div class="sensi-row"><span>' + escapeHTML(r[0]) + '</span><span class="sensi-val">' + escapeHTML(r[1]) + '</span></div>';
+                }).join("");
+                const plain = formatSensiPlain(obj);
+                return (
+                    '<div class="bot-pill">' + escapeHTML(obj.name) + '</div>' +
+                    rowsHtml +
+                    '<div class="warning-box" style="margin-top:8px;">' + escapeHTML(obj.note) + '</div>' +
+                    '<div class="btn-row">' +
+                        '<button class="btn-brutal white" type="button" data-copy="' + escapeHTML(plain) + '">SALIN PENGATURAN</button>' +
+                        '<button class="btn-brutal crimson" type="button" data-sendsensi="' + escapeHTML(keyType) + '">KIRIM KE CHAT</button>' +
+                    '</div>'
+                );
+            }
+
+            function renderSensiSelectorUI() {
+                const bGrid = document.getElementById("brandGrid");
+                const bDetail = document.getElementById("brandDetail");
+                if (bGrid && bDetail) {
+                    bGrid.innerHTML = Object.keys(SENSI_BRANDS).map(function (k) {
+                        const b = SENSI_BRANDS[k];
+                        const cls = k === selectedBrandKey ? "sensi-card-btn active" : "sensi-card-btn";
+                        return '<button class="' + cls + '" type="button" data-brand="' + k + '"><span>' + escapeHTML(b.name) + '</span><small>' + escapeHTML(b.sub) + '</small></button>';
+                    }).join("");
+                    bDetail.innerHTML = buildSensiDetailHtml(SENSI_BRANDS[selectedBrandKey], "brand:" + selectedBrandKey);
+                }
+
+                const cGrid = document.getElementById("creatorGrid");
+                const cDetail = document.getElementById("creatorDetail");
+                if (cGrid && cDetail) {
+                    cGrid.innerHTML = Object.keys(SENSI_CREATORS).map(function (k) {
+                        const c = SENSI_CREATORS[k];
+                        const cls = k === selectedCreatorKey ? "sensi-card-btn active" : "sensi-card-btn";
+                        return '<button class="' + cls + '" type="button" data-creator="' + k + '"><span>' + escapeHTML(c.name) + '</span><small>' + escapeHTML(c.sub) + '</small></button>';
+                    }).join("");
+                    cDetail.innerHTML = buildSensiDetailHtml(SENSI_CREATORS[selectedCreatorKey], "creator:" + selectedCreatorKey);
+                }
+
+                const mDetail = document.getElementById("mobiladorDetail");
+                if (mDetail) {
+                    mDetail.innerHTML = buildSensiDetailHtml(SENSI_MOBILADOR, "mobilador");
+                }
+            }
+
+            /* === FIREBASE RTDB REST (CLOUD SYNC ONLY) === */
+            function getActiveRtdbUrl() {
+                return (DEFAULT_RTDB_URL || "").trim().replace(/\/+$/, "");
+            }
+
+            async function fetchRtdbConfig() {
+                const base = getActiveRtdbUrl();
+                if (!base) {
+                    updateSyncBadges(false);
+                    return;
+                }
+                try {
+                    const res = await fetch(base + "/aimflash_inti/config.json?t=" + Date.now(), { cache: "no-store" });
+                    if (!res.ok) {
+                        updateSyncBadges(false);
+                        return;
+                    }
+                    const data = await res.json();
+                    updateSyncBadges(true);
+                    if (data && typeof data === "object") {
+                        let changed = false;
+                        if (Array.isArray(data.members) && data.members.length > 0) {
+                            AMF_MEMBERS = data.members;
+                            changed = true;
+                        }
+                        if (Array.isArray(data.syarat) && data.syarat.length > 0) {
+                            AMF_SYARAT = data.syarat;
+                            changed = true;
+                        }
+                        if (Array.isArray(data.rules) && data.rules.length > 0) {
+                            AMF_RULES = data.rules;
+                            changed = true;
+                        }
+                        if (typeof data.warning === "string" && data.warning.trim()) {
+                            AMF_WARNING = data.warning.trim();
+                            changed = true;
+                        }
+                        if (changed) {
+                            syncMemberUI();
+                            syncRulesUI();
+                        }
+                    }
+                } catch (e) {
+                    updateSyncBadges(false);
+                }
+            }
+
+            async function fetchRtdbReports() {
+                const base = getActiveRtdbUrl();
+                if (!base) return;
+                try {
+                    const res = await fetch(base + "/aimflash_inti/reports.json?t=" + Date.now(), { cache: "no-store" });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (data && typeof data === "object") {
+                        REPORTS = Object.keys(data).map(function (k) {
+                            return Object.assign({ id: k }, data[k]);
+                        }).sort(function (a, b) {
+                            return (b.ts || 0) - (a.ts || 0);
+                        });
+                        renderReports();
+                    } else if (data === null) {
+                        REPORTS = [];
+                        renderReports();
+                    }
+                } catch (e) {}
+            }
+
+            async function syncConfigToRtdb() {
+                const base = getActiveRtdbUrl();
+                if (!base) return false;
+                try {
+                    const res = await fetch(base + "/aimflash_inti/config.json", {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            members: AMF_MEMBERS,
+                            syarat: AMF_SYARAT,
+                            rules: AMF_RULES,
+                            warning: AMF_WARNING,
+                            updatedAt: Date.now()
+                        })
+                    });
+                    updateSyncBadges(res.ok);
+                    return res.ok;
+                } catch (e) {
+                    updateSyncBadges(false);
+                    return false;
+                }
+            }
+
+            async function pushRtdbReport(rep) {
+                const base = getActiveRtdbUrl();
+                if (!base) return false;
+                try {
+                    const res = await fetch(base + "/aimflash_inti/reports/" + encodeURIComponent(rep.id) + ".json", {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(rep)
+                    });
+                    return res.ok;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            async function deleteRtdbReport(id) {
+                const base = getActiveRtdbUrl();
+                if (!base) return false;
+                try {
+                    const res = await fetch(base + "/aimflash_inti/reports/" + encodeURIComponent(id) + ".json", {
+                        method: "DELETE"
+                    });
+                    return res.ok;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function startPolling() {
+                if (pollTimer) clearInterval(pollTimer);
+                if (!getActiveRtdbUrl()) {
+                    updateSyncBadges(false);
+                    return;
+                }
+                fetchRtdbConfig();
+                fetchRtdbReports();
+                pollTimer = setInterval(function () {
+                    fetchRtdbConfig();
+                    fetchRtdbReports();
+                }, 4000);
+            }
+
+            /* === IMAGE COMPRESSION (CANVAS -> BASE64) === */
+            function compressImage(file) {
+                return new Promise(function (resolve) {
+                    if (!file) return resolve("");
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        const img = new Image();
+                        img.onload = function () {
+                            const canvas = document.createElement("canvas");
+                            const maxW = 640;
+                            const scale = img.width > maxW ? maxW / img.width : 1;
+                            canvas.width = Math.round(img.width * scale);
+                            canvas.height = Math.round(img.height * scale);
+                            const ctx = canvas.getContext("2d");
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            resolve(canvas.toDataURL("image/jpeg", 0.65));
+                        };
+                        img.onerror = function () { resolve(""); };
+                        img.src = ev.target.result;
+                    };
+                    reader.onerror = function () { resolve(""); };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            /* === BOT ROUTER (MEMBER CHECK PRIORITY FIRST!) === */
+            function getLocalBotReply(rawText) {
+                const q = String(rawText || "").toLowerCase().trim();
+
+                if (q.indexOf("daftar member") !== -1 || q.indexOf("member") !== -1 || q.indexOf("anggota") !== -1 || q.indexOf("list") !== -1) {
+                    return buildMembersCard();
+                }
+
+                const matchedMember = AMF_MEMBERS.find(function (m) {
+                    return m.toLowerCase() === q || (q.length >= 3 && m.toLowerCase().indexOf(q) !== -1 && q.indexOf(" ") === -1);
+                });
+                if (matchedMember) {
+                    const idx = AMF_MEMBERS.indexOf(matchedMember) + 1;
+                    return (
+                        '<div class="bot-pill">VERIFIKASI MEMBER</div>' +
+                        '<div class="bot-title">' + escapeHTML(matchedMember) + ' &mdash; RESMI AMF</div>' +
+                        '<div class="bot-text">Status: <b style="color:#4ade80;">TERDAFTAR RESMI</b> sebagai anggota GL/CC <b>AIMFLESH (AMF)</b> nomor urut <b>#' + String(idx).padStart(2, "0") + '</b>.</div>'
+                    );
+                }
+
+                if (q.indexOf("poin") !== -1 || q.indexOf("optes") !== -1) {
+                    return buildPoinCard();
+                }
+
+                if (q.indexOf("syarat") !== -1 || q.indexOf("join") !== -1 || q.indexOf("gabung") !== -1) {
+                    return buildSyaratCard();
+                }
+
+                if (q.indexOf("rule") !== -1 || q.indexOf("aturan") !== -1 || q.indexOf("peraturan") !== -1) {
+                    return buildRulesCard();
+                }
+
+                if (q.indexOf("admin") !== -1 || q.indexOf("kontak") !== -1 || q.indexOf("wa") !== -1 || q.indexOf("nomor") !== -1) {
+                    return buildAdminWaCard();
+                }
+
+                if (q.indexOf("sensi") !== -1 || q.indexOf("dpi") !== -1 || q.indexOf("mobilador") !== -1) {
+                    openModal("sensiModal");
+                    return '<div class="bot-pill">SENSITIVITAS FF 2026</div><div class="bot-text">Pemilih <b>Sensitivitas FF 2026</b> sudah dibuka! Pilih tab <b>MEREK HP</b>, <b>KREATOR PEPENG INDO</b>, atau <b>MOBILADOR</b>.</div>';
+                }
+
+                if (q.indexOf("lapor") !== -1 || q.indexOf("report") !== -1) {
+                    openModal("reportModal");
+                    return '<div class="bot-pill">LAPOR MEMBER</div><div class="bot-text">Formulir laporan sudah dibuka. Isi nama pelanggar dan kronologi dengan jelas.</div>';
+                }
+
+                return (
+                    '<div class="bot-pill">AI AIMFLASH</div>' +
+                    '<div class="bot-text">Perintah tidak dikenali. Gunakan tombol cepat di bawah atau ketik: <b>Daftar Member</b>, <b>Syarat Join</b>, <b>Poin CO/CE</b>, <b>Aturan Grup</b>, <b>Kontak Admin</b>, <b>Sensi</b>, atau ketik langsung nama member (misal: <b>LERY</b>).</div>'
+                );
+            }
+
+            async function handleUserMessage(rawText) {
+                const text = String(rawText || "").trim();
+                if (!text) return;
+                addUserMessage(text);
+
+                if (API_CONFIG.endpoint && API_CONFIG.key) {
+                    try {
+                        const sysPrompt = "Kamu adalah AI AIMFLASH, asisten resmi GL/CC Free Fire AIMFLESH (AMF). " +
+                            "Member resmi (" + AMF_MEMBERS.length + "): " + AMF_MEMBERS.join(", ") +
+                            ". Syarat Join: " + AMF_SYARAT.join("; ") +
+                            ". Aturan: " + AMF_RULES.join("; ") +
+                            ". Jawab singkat, tegas, ramah dalam Bahasa Indonesia.";
+                        const res = await fetch(API_CONFIG.endpoint, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": "Bearer " + API_CONFIG.key
+                            },
+                            body: JSON.stringify({
+                                model: API_CONFIG.model || "gpt-4o-mini",
+                                messages: [
+                                    { role: "system", content: sysPrompt },
+                                    { role: "user", content: text }
+                                ]
+                            })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            const reply = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+                            if (reply) {
+                                addBotMessage('<div class="bot-pill">AI AIMFLASH (API)</div><div class="bot-text">' + escapeHTML(reply).replace(/\n/g, "<br>") + '</div>');
+                                return;
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                addBotMessage(getLocalBotReply(text));
+            }
+
+            /* === INIT & EVENT DELEGATION === */
+            document.addEventListener("DOMContentLoaded", function () {
+                syncMemberUI();
+                syncRulesUI();
+                renderReports();
+                renderSensiSelectorUI();
+                showWelcomeMessage();
+                startPolling();
+
+                document.getElementById("btnInfo").addEventListener("click", function () {
+                    openModal("infoModal");
+                });
+                document.getElementById("btnAdmin").addEventListener("click", function () {
+                    openModal("adminModal");
+                });
+                document.getElementById("btnClear").addEventListener("click", function () {
+                    document.getElementById("chatArea").innerHTML = "";
+                    showWelcomeMessage();
+                    showToast("Chat dibersihkan");
+                });
+
+                document.getElementById("chatForm").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const input = document.getElementById("chatInput");
+                    const val = input.value.trim();
+                    if (!val) return;
+                    input.value = "";
+                    handleUserMessage(val);
+                });
+
+                document.body.addEventListener("click", function (e) {
+                    const closeBtn = e.target.closest("[data-close]");
+                    if (closeBtn) {
+                        closeModal(closeBtn.getAttribute("data-close"));
+                        return;
+                    }
+                    if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
+                        e.target.classList.remove("open");
+                        return;
+                    }
+
+                    const chip = e.target.closest("[data-quick]");
+                    if (chip) {
+                        const act = chip.getAttribute("data-quick");
+                        if (act === "syarat") {
+                            addUserMessage("Syarat Join");
+                            addBotMessage(buildSyaratCard());
+                        } else if (act === "members") {
+                            addUserMessage("Daftar Member");
+                            addBotMessage(buildMembersCard());
+                        } else if (act === "admin_wa") {
+                            addUserMessage("Kontak Admin");
+                            addBotMessage(buildAdminWaCard());
+                        } else if (act === "rules") {
+                            addUserMessage("Aturan Grup");
+                            addBotMessage(buildRulesCard());
+                        } else if (act === "poin") {
+                            addUserMessage("Poin CO/CE");
+                            addBotMessage(buildPoinCard());
+                        } else if (act === "sensi") {
+                            renderSensiSelectorUI();
+                            openModal("sensiModal");
+                        } else if (act === "report") {
+                            openModal("reportModal");
+                        } else if (act === "api") {
+                            document.getElementById("apiEndpoint").value = API_CONFIG.endpoint;
+                            document.getElementById("apiKey").value = API_CONFIG.key;
+                            document.getElementById("apiModel").value = API_CONFIG.model;
+                            openModal("apiModal");
+                        }
+                        return;
+                    }
+
+                    const copyBtn = e.target.closest("[data-copy]");
+                    if (copyBtn) {
+                        copyText(copyBtn.getAttribute("data-copy"));
+                        return;
+                    }
+
+                    const sensiTab = e.target.closest("[data-sensitab]");
+                    if (sensiTab) {
+                        const target = sensiTab.getAttribute("data-sensitab");
+                        document.querySelectorAll("#sensiModal .tab-btn").forEach(function (b) { b.classList.remove("active"); });
+                        document.querySelectorAll("#sensiModal .tab-panel").forEach(function (p) { p.classList.remove("active"); });
+                        sensiTab.classList.add("active");
+                        document.getElementById(target).classList.add("active");
+                        return;
+                    }
+
+                    const brandBtn = e.target.closest("[data-brand]");
+                    if (brandBtn) {
+                        selectedBrandKey = brandBtn.getAttribute("data-brand");
+                        renderSensiSelectorUI();
+                        return;
+                    }
+
+                    const creatorBtn = e.target.closest("[data-creator]");
+                    if (creatorBtn) {
+                        selectedCreatorKey = creatorBtn.getAttribute("data-creator");
+                        renderSensiSelectorUI();
+                        return;
+                    }
+
+                    const sendSensi = e.target.closest("[data-sendsensi]");
+                    if (sendSensi) {
+                        const val = sendSensi.getAttribute("data-sendsensi");
+                        let obj = SENSI_MOBILADOR;
+                        if (val.indexOf("brand:") === 0) obj = SENSI_BRANDS[val.slice(6)];
+                        if (val.indexOf("creator:") === 0) obj = SENSI_CREATORS[val.slice(8)];
+                        closeModal("sensiModal");
+                        addUserMessage("Sensi " + obj.name);
+                        const rowsHtml = obj.rows.map(function (r) {
+                            return '<div class="sensi-row"><span>' + escapeHTML(r[0]) + '</span><span class="sensi-val">' + escapeHTML(r[1]) + '</span></div>';
+                        }).join("");
+                        addBotMessage('<div class="bot-pill">' + escapeHTML(obj.name) + '</div>' + rowsHtml + '<div class="warning-box">' + escapeHTML(obj.note) + '</div>');
+                        return;
+                    }
+
+                    const admTab = e.target.closest("[data-admintab]");
+                    if (admTab) {
+                        const target = admTab.getAttribute("data-admintab");
+                        document.querySelectorAll("#adminContent .tab-btn").forEach(function (b) { b.classList.remove("active"); });
+                        document.querySelectorAll("#adminContent .tab-panel").forEach(function (p) { p.classList.remove("active"); });
+                        admTab.classList.add("active");
+                        document.getElementById(target).classList.add("active");
+                        return;
+                    }
+                });
+
+                // API modal buttons
+                document.getElementById("saveApiBtn").addEventListener("click", function () {
+                    API_CONFIG = {
+                        endpoint: document.getElementById("apiEndpoint").value.trim(),
+                        key: document.getElementById("apiKey").value.trim(),
+                        model: document.getElementById("apiModel").value.trim() || "gpt-4o-mini"
+                    };
+                    document.getElementById("apiStatus").textContent = "API tersimpan di memori sesi.";
+                    showToast("API disimpan!");
+                    closeModal("apiModal");
+                });
+                document.getElementById("clearApiBtn").addEventListener("click", function () {
+                    API_CONFIG = { endpoint: "", key: "", model: "gpt-4o-mini" };
+                    document.getElementById("apiEndpoint").value = "";
+                    document.getElementById("apiKey").value = "";
+                    document.getElementById("apiModel").value = "gpt-4o-mini";
+                    document.getElementById("apiStatus").textContent = "API dihapus.";
+                    showToast("API dihapus");
+                });
+                document.getElementById("testApiBtn").addEventListener("click", async function () {
+                    const ep = document.getElementById("apiEndpoint").value.trim();
+                    const key = document.getElementById("apiKey").value.trim();
+                    const model = document.getElementById("apiModel").value.trim() || "gpt-4o-mini";
+                    const st = document.getElementById("apiStatus");
+                    if (!ep || !key) {
+                        st.textContent = "Isi Endpoint & API Key terlebih dahulu.";
+                        return;
+                    }
+                    st.textContent = "Menguji koneksi...";
+                    try {
+                        const res = await fetch(ep, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": "Bearer " + key
+                            },
+                            body: JSON.stringify({
+                                model: model,
+                                messages: [{ role: "user", content: "Ping" }]
+                            })
+                        });
+                        st.textContent = res.ok ? "Koneksi berhasil! (HTTP " + res.status + ")" : "Gagal: HTTP " + res.status;
+                    } catch (err) {
+                        st.textContent = "Error koneksi / CORS.";
+                    }
+                });
+
+                // Report submit (pushes straight to Firebase Cloud)
+                document.getElementById("reportForm").addEventListener("submit", async function (e) {
+                    e.preventDefault();
+                    const btn = document.getElementById("submitReportBtn");
+                    btn.disabled = true;
+                    btn.textContent = "MENGIRIM...";
+                    const name = document.getElementById("repName").value.trim();
+                    const reason = document.getElementById("repReason").value.trim();
+                    const fileInput = document.getElementById("repPhoto");
+                    const photo = await compressImage(fileInput.files && fileInput.files[0]);
+
+                    const rep = { id: "rep_" + Date.now(), name: name, reason: reason, photo: photo, ts: Date.now() };
+                    const ok = await pushRtdbReport(rep);
+                    if (ok) {
+                        REPORTS.unshift(rep);
+                        renderReports();
+                    }
+
+                    btn.disabled = false;
+                    btn.textContent = "KIRIM LAPORAN";
+                    document.getElementById("reportForm").reset();
+                    closeModal("reportModal");
+                    showToast(ok ? "Laporan terkirim ke Cloud!" : "Gagal: Cloud offline");
+                    addBotMessage('<div class="bot-pill">LAPORAN DITERIMA</div><div class="bot-text">Laporan terhadap <b>' + escapeHTML(name) + '</b> telah diproses oleh sistem.</div>');
+                });
+
+                // Admin login
+                document.getElementById("adminLoginBtn").addEventListener("click", function () {
+                    const pin = document.getElementById("adminPinInput").value.trim();
+                    if (pin === ADMIN_PIN) {
+                        document.getElementById("adminPinGate").style.display = "none";
+                        document.getElementById("adminContent").style.display = "block";
+                        syncMemberUI();
+                        syncRulesUI();
+                        renderReports();
+                        showToast("Login Admin berhasil");
+                    } else {
+                        showToast("PIN Admin salah!");
+                    }
+                });
+
+                // Admin delete report (syncs to Cloud)
+                document.getElementById("adminReportsList").addEventListener("click", async function (e) {
+                    const delBtn = e.target.closest("[data-delreport]");
+                    if (!delBtn) return;
+                    const id = delBtn.getAttribute("data-delreport");
+                    const ok = await deleteRtdbReport(id);
+                    if (ok) {
+                        REPORTS = REPORTS.filter(function (r) { return r.id !== id; });
+                        renderReports();
+                        showToast("Laporan dihapus dari Cloud");
+                    } else {
+                        showToast("Gagal: Cloud offline");
+                    }
+                });
+
+                // Admin add/delete member (syncs immediately to Cloud)
+                document.getElementById("addMemberBtn").addEventListener("click", async function () {
+                    const input = document.getElementById("newMemberInput");
+                    const name = input.value.trim();
+                    if (!name) return;
+                    AMF_MEMBERS.push(name);
+                    input.value = "";
+                    syncMemberUI();
+                    const ok = await syncConfigToRtdb();
+                    showToast(ok ? "Member ditambah & sinkron Cloud!" : "Gagal sync ke Cloud");
+                });
+                document.getElementById("adminMembersList").addEventListener("click", async function (e) {
+                    const delBtn = e.target.closest("[data-delmember]");
+                    if (!delBtn) return;
+                    const idx = parseInt(delBtn.getAttribute("data-delmember"), 10);
+                    if (isNaN(idx)) return;
+                    AMF_MEMBERS.splice(idx, 1);
+                    syncMemberUI();
+                    const ok = await syncConfigToRtdb();
+                    showToast(ok ? "Member dihapus & sinkron Cloud!" : "Gagal sync ke Cloud");
+                });
+
+                // Admin save config & pull now
+                document.getElementById("saveConfigBtn").addEventListener("click", async function () {
+                    const syaratLines = document.getElementById("editSyarat").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+                    const rulesLines = document.getElementById("editRules").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+                    const warnText = document.getElementById("editWarning").value.trim();
+                    if (syaratLines.length > 0) AMF_SYARAT = syaratLines;
+                    if (rulesLines.length > 0) AMF_RULES = rulesLines;
+                    if (warnText) AMF_WARNING = warnText;
+                    const ok = await syncConfigToRtdb();
+                    showToast(ok ? "Tersimpan ke Cloud!" : "Gagal sync ke Cloud");
+                });
+                document.getElementById("pullNowBtn").addEventListener("click", async function () {
+                    await fetchRtdbConfig();
+                    await fetchRtdbReports();
+                    showToast("Data Cloud ditarik ulang!");
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
